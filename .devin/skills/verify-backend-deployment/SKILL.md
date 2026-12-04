@@ -7,7 +7,7 @@ description: "Run the TLA+/TLC backend deployment verification when changing scr
 
 Covered code: `scripts/install-macos.sh` functions `acquire_backend_lock`, `release_backend_lock`, `cleanup_backend_installer`, `cleanup_backend_residue`, `write_backend_shim`, and `install_backend_release`, plus the backend deployment call after `server.py` download.
 
-Last confirmed in sync with commit `46931d3` (`fix(installer): harden backend locking and crash cleanup`). If a later change alters the shape, ordering, atomic boundaries, lock ownership, or cleanup behavior of that code, update `formal/backend-deployment/BackendDeploy.tla` from the code before trusting a pass. Move this sync commit forward only after confirming the model again describes the covered code.
+Last confirmed in sync with commit `22cba4a` (`fix(installer): keep releases when cleanup cannot confirm active link`). If a later change alters the shape, ordering, atomic boundaries, lock ownership, or cleanup behavior of that code, update `formal/backend-deployment/BackendDeploy.tla` from the code before trusting a pass. Move this sync commit forward only after confirming the model again describes the covered code.
 
 ## Run
 
