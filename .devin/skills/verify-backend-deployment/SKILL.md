@@ -20,6 +20,7 @@ A passing run means all of these happened:
 - `BackendDeploy.tla` passed TLC with no invariant violation.
 - `BackendDeployBrokenDirect.tla` failed `VisibleSetConsistent`.
 - `BackendDeployBrokenEarlyPublish.tla` failed `ActiveComplete`.
+- `BackendDeployBrokenCleanup.tla` failed `ActiveReleaseExists`.
 
 If the correct model fails, read the counterexample as installer steps and replay it against the shell code or the isolated installer harness. If a step cannot happen in the code, fix the model. If every step can happen, treat it as a product bug; do not weaken the invariant to make it pass.
 
