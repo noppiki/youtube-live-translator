@@ -52,6 +52,13 @@ if [[ "${1:-}" == "venv" ]]; then
 if [[ "${1:-}" == "-" || $# -eq 0 ]]; then
   exit 0
 fi
+if [[ "$*" == *"os.replace"* && -n "${YTLT_PUBLISH_MARKER:-}" ]]; then
+  /usr/bin/python3 "$@"
+  status=$?
+  : > "$YTLT_PUBLISH_MARKER"
+  sleep "${YTLT_PUBLISH_SLEEP:-1}"
+  exit "$status"
+fi
 exec /usr/bin/python3 "$@"
 EOF
   chmod +x "$venv/bin/python"
@@ -75,10 +82,8 @@ exit 0
     write_executable(
         stub / "lockf",
         """#!/bin/bash
-if [[ -x /usr/bin/lockf ]]; then
-  exec /usr/bin/lockf "$@"
-fi
-exec python3 -c 'import fcntl, sys; fcntl.flock(int(sys.argv[1]), fcntl.LOCK_EX)' "${@: -1}"
+echo "macOS Sonoma-compatible lockf stub: fd-only mode unsupported" >&2
+exit 64
 """,
     )
     write_executable(
@@ -319,6 +324,39 @@ def test_concurrent_installer_waits_without_touching_active_release(tmp_path):
     assert concurrent.returncode == 0, concurrent.stderr + concurrent.stdout
     assert running.returncode == 0, stderr + stdout
     assert_complete_release(home, "v3")
+
+
+def test_termination_after_publication_keeps_the_active_release(tmp_path):
+    home = tmp_path / "home"
+    first = run_installer(tmp_path, home, "v1")
+    assert first.returncode == 0, first.stderr + first.stdout
+    marker = tmp_path / "publish-marker"
+
+    env = installer_env(
+        tmp_path,
+        home,
+        "v2",
+        {"YTLT_PUBLISH_MARKER": marker, "YTLT_PUBLISH_SLEEP": "1"},
+    )
+    interrupted = subprocess.Popen(
+        ["bash", str(INSTALLER)],
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        start_new_session=True,
+    )
+    deadline = time.time() + 5
+    while not marker.exists() and time.time() < deadline:
+        time.sleep(0.01)
+    assert marker.exists(), "installer did not reach backend publication"
+    interrupted.send_signal(signal.SIGTERM)
+    stdout, stderr = interrupted.communicate(timeout=10)
+
+    assert interrupted.returncode != 0
+    release = active_release(home)
+    assert release.is_dir(), stdout + stderr
+    assert release_versions(release) == {name: "v2" for name in BACKEND_FILES}
 
 
 def test_successful_upgrade_replaces_the_complete_set_atomically(tmp_path):

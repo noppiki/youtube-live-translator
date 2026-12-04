@@ -1,7 +1,7 @@
 export const title = "Backend deployment publication protocol";
 
 const installer = (v, i) => {
-  const complete = v.complete[i] ? " complete-candidate" : "";
+  const complete = v.complete[i] ? (v.exists[i] ? " complete-candidate" : " deleted-candidate") : "";
   const staged = v.pc[i] === "download" ? ` staged-${v.staged[i]}` : "";
   return `I${i} ${v.pc[i]}${staged}${complete}`;
 };
@@ -31,6 +31,6 @@ export const step = (action) => ({
   PublishToLive: "the current-release link atomically switches the live set",
   InstallShim: "the import shim atomically starts using releases",
   Crash: "the installer crashes",
-  RecoverStaleLock: "a later installer removes the stale lock and residue",
+  CleanupCandidate: "cleanup removes only an inactive release candidate",
   Terminal: null,
 })[action];

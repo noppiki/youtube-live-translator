@@ -20,7 +20,6 @@ BACKEND_RELEASES="$APP_DIR/backend-releases"
 BACKEND_LOCK="$APP_DIR/.backend-install.lock"
 backend_staging=""
 backend_release=""
-backend_release_committed=0
 backend_link_tmp=""
 backend_shim_tmp=""
 
@@ -34,8 +33,14 @@ cleanup_backend_installer() {
   if [[ -n "$backend_staging" && "$backend_staging" == "$BACKEND_RELEASES"/.staging-* && -d "$backend_staging" ]]; then
     rm -rf "$backend_staging" 2>/dev/null || true
   fi
-  if [[ "$backend_release_committed" != 1 && -n "$backend_release" && "$backend_release" == "$BACKEND_RELEASES"/release-* && -d "$backend_release" ]]; then
-    rm -rf "$backend_release" 2>/dev/null || true
+  if [[ -n "$backend_release" && "$backend_release" == "$BACKEND_RELEASES"/release-* && -d "$backend_release" ]]; then
+    local current_target=""
+    if [[ -L "$BACKENDS_DIR/.current" ]]; then
+      current_target="$(readlink "$BACKENDS_DIR/.current" 2>/dev/null || true)"
+    fi
+    if [[ "$current_target" != "../backend-releases/${backend_release##*/}" ]]; then
+      rm -rf "$backend_release" 2>/dev/null || true
+    fi
   fi
   return 0
 }
@@ -44,7 +49,18 @@ trap cleanup_backend_installer EXIT
 acquire_backend_lock() {
   mkdir -p "$APP_DIR"
   exec 9>"$BACKEND_LOCK"
-  if ! lockf -s -t 300 9; then
+  if ! "$VENV/bin/python" -c '
+import fcntl, sys, time
+deadline = time.monotonic() + 300
+while True:
+    try:
+        fcntl.flock(9, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        break
+    except BlockingIOError:
+        if time.monotonic() >= deadline:
+            sys.exit(1)
+        time.sleep(0.1)
+'; then
     exec 9>&-
     echo "⚠ Timed out waiting for another backend installer to finish."
     return 1
@@ -121,8 +137,6 @@ EOF
   ln -s "../backend-releases/release-$release_id" "$backend_link_tmp"
   "$VENV/bin/python" -c 'import os, sys; os.replace(sys.argv[1], sys.argv[2])' "$backend_link_tmp" "$BACKENDS_DIR/.current"
   backend_link_tmp=""
-  backend_release_committed=1
-
   write_backend_shim
   release_backend_lock
 }

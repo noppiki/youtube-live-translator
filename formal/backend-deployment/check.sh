@@ -57,4 +57,10 @@ if run_tlc BackendDeployBrokenEarlyPublish.tla BackendDeployBrokenEarlyPublish.c
 fi
 grep -q "Invariant ActiveComplete is violated" "$outdir/early.out"
 
-echo "backend deployment formal checks passed: correct model passes; both broken variants fail their invariants"
+if run_tlc BackendDeployBrokenCleanup.tla BackendDeployBrokenCleanup.cfg "$outdir/cleanup.out"; then
+  echo "broken active-cleanup variant unexpectedly passed" >&2
+  exit 1
+fi
+grep -q "Invariant ActiveReleaseExists is violated" "$outdir/cleanup.out"
+
+echo "backend deployment formal checks passed: correct model passes; all broken variants fail their invariants"

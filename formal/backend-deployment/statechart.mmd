@@ -55,104 +55,133 @@ stateDiagram-v2
   s44: legacy files live, link 0#59; I1 download staged-2#59; I2 failed#59; lock I1
   s45: legacy files live, link 0#59; I1 download staged-4#59; I2 wait#59; lock I1
   s46: legacy files live, link 0#59; I1 failed#59; I2 download staged-2#59; lock I2
-  s47: legacy files live, link 0#59; I1 idle#59; I2 publish complete-candidate#59; lock I2
-  s48: legacy files live, link 0#59; I1 publish complete-candidate#59; I2 idle#59; lock I1
-  s49: legacy files live, link 0#59; I1 wait#59; I2 download staged-4#59; lock I2
+  s47: legacy files live, link 0#59; I1 wait#59; I2 download staged-4#59; lock I2
+  s48: legacy files live, link 0#59; I1 idle#59; I2 publish complete-candidate#59; lock I2
+  s49: legacy files live, link 0#59; I1 publish complete-candidate#59; I2 idle#59; lock I1
   s50: legacy files live, link 0#59; I1 crashed#59; I2 download staged-3#59; lock I2
-  s51: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 idle#59; lock free
-  s52: legacy files live, link 0#59; I1 download staged-3#59; I2 crashed#59; lock I1
-  s53: legacy files live, link 0#59; I1 download staged-3#59; I2 failed#59; lock I1
-  s54: legacy files live, link 0#59; I1 failed#59; I2 download staged-3#59; lock I2
-  s55: legacy files live, link 0#59; I1 idle#59; I2 crashed complete-candidate#59; lock free
-  s56: legacy files live, link 0#59; I1 publish complete-candidate#59; I2 wait#59; lock I1
-  s57: legacy files live, link 0#59; I1 wait#59; I2 publish complete-candidate#59; lock I2
+  s51: legacy files live, link 0#59; I1 download staged-3#59; I2 crashed#59; lock I1
+  s52: legacy files live, link 0#59; I1 download staged-3#59; I2 failed#59; lock I1
+  s53: legacy files live, link 0#59; I1 failed#59; I2 download staged-3#59; lock I2
+  s54: legacy files live, link 0#59; I1 idle#59; I2 crashed complete-candidate#59; lock free
+  s55: legacy files live, link 0#59; I1 wait#59; I2 publish complete-candidate#59; lock I2
+  s56: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 idle#59; lock free
+  s57: legacy files live, link 0#59; I1 publish complete-candidate#59; I2 wait#59; lock I1
   s58: legacy files live, link 1#59; I1 shim complete-candidate#59; I2 idle#59; lock I1
   s59: legacy files live, link 2#59; I1 idle#59; I2 shim complete-candidate#59; lock I2
   s60: legacy files live, link 0#59; I1 crashed#59; I2 download staged-4#59; lock I2
-  s61: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 wait#59; lock free
+  s61: legacy files live, link 0#59; I1 crashed deleted-candidate#59; I2 idle#59; lock free
   s62: legacy files live, link 0#59; I1 download staged-4#59; I2 crashed#59; lock I1
   s63: legacy files live, link 0#59; I1 download staged-4#59; I2 failed#59; lock I1
   s64: legacy files live, link 0#59; I1 failed#59; I2 download staged-4#59; lock I2
-  s65: legacy files live, link 0#59; I1 wait#59; I2 crashed complete-candidate#59; lock free
-  s66: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 idle#59; lock free
-  s67: release 1 live#59; I1 done complete-candidate#59; I2 idle#59; lock free
-  s68: legacy files live, link 1#59; I1 shim complete-candidate#59; I2 wait#59; lock I1
-  s69: legacy files live, link 2#59; I1 idle#59; I2 crashed complete-candidate#59; lock free
-  s70: release 2 live#59; I1 idle#59; I2 done complete-candidate#59; lock free
-  s71: legacy files live, link 2#59; I1 wait#59; I2 shim complete-candidate#59; lock I2
-  s72: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 download staged-0#59; lock I2
-  s73: legacy files live, link 0#59; I1 crashed#59; I2 publish complete-candidate#59; lock I2
-  s74: legacy files live, link 0#59; I1 download staged-0#59; I2 crashed complete-candidate#59; lock I1
-  s75: legacy files live, link 0#59; I1 failed#59; I2 publish complete-candidate#59; lock I2
-  s76: legacy files live, link 0#59; I1 publish complete-candidate#59; I2 crashed#59; lock I1
-  s77: legacy files live, link 0#59; I1 publish complete-candidate#59; I2 failed#59; lock I1
-  s78: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 wait#59; lock free
-  s79: release 1 live#59; I1 done complete-candidate#59; I2 wait#59; lock free
-  s80: legacy files live, link 2#59; I1 wait#59; I2 crashed complete-candidate#59; lock free
-  s81: release 2 live#59; I1 wait#59; I2 done complete-candidate#59; lock free
-  s82: legacy files live, link 0#59; I1 crashed#59; I2 crashed complete-candidate#59; lock free
-  s83: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 crashed#59; lock free
-  s84: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 download staged-1#59; lock I2
-  s85: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 failed#59; lock free
-  s86: legacy files live, link 0#59; I1 download staged-1#59; I2 crashed complete-candidate#59; lock I1
-  s87: legacy files live, link 0#59; I1 failed#59; I2 crashed complete-candidate#59; lock free
-  s88: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 download staged-0#59; lock I2
-  s89: release 1 live#59; I1 done complete-candidate#59; I2 download staged-0#59; lock I2
-  s90: legacy files live, link 1#59; I1 shim complete-candidate#59; I2 crashed#59; lock I1
-  s91: legacy files live, link 1#59; I1 shim complete-candidate#59; I2 failed#59; lock I1
-  s92: legacy files live, link 2#59; I1 crashed#59; I2 shim complete-candidate#59; lock I2
-  s93: legacy files live, link 2#59; I1 download staged-0#59; I2 crashed complete-candidate#59; lock I1
-  s94: release 2 live#59; I1 download staged-0#59; I2 done complete-candidate#59; lock I1
-  s95: legacy files live, link 2#59; I1 failed#59; I2 shim complete-candidate#59; lock I2
-  s96: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 download staged-2#59; lock I2
-  s97: legacy files live, link 0#59; I1 download staged-2#59; I2 crashed complete-candidate#59; lock I1
-  s98: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 crashed#59; lock free
-  s99: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 download staged-1#59; lock I2
-  s100: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 failed#59; lock free
-  s101: release 1 live#59; I1 done complete-candidate#59; I2 crashed#59; lock free
-  s102: release 1 live#59; I1 done complete-candidate#59; I2 download staged-1#59; lock I2
-  s103: release 1 live#59; I1 done complete-candidate#59; I2 failed#59; lock free
-  s104: legacy files live, link 2#59; I1 crashed#59; I2 crashed complete-candidate#59; lock free
-  s105: release 2 live#59; I1 crashed#59; I2 done complete-candidate#59; lock free
-  s106: legacy files live, link 2#59; I1 download staged-1#59; I2 crashed complete-candidate#59; lock I1
-  s107: release 2 live#59; I1 download staged-1#59; I2 done complete-candidate#59; lock I1
-  s108: legacy files live, link 2#59; I1 failed#59; I2 crashed complete-candidate#59; lock free
-  s109: release 2 live#59; I1 failed#59; I2 done complete-candidate#59; lock free
-  s110: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 download staged-3#59; lock I2
-  s111: legacy files live, link 0#59; I1 download staged-3#59; I2 crashed complete-candidate#59; lock I1
-  s112: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 download staged-2#59; lock I2
-  s113: release 1 live#59; I1 done complete-candidate#59; I2 download staged-2#59; lock I2
-  s114: legacy files live, link 2#59; I1 download staged-2#59; I2 crashed complete-candidate#59; lock I1
-  s115: release 2 live#59; I1 download staged-2#59; I2 done complete-candidate#59; lock I1
-  s116: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 download staged-4#59; lock I2
-  s117: legacy files live, link 0#59; I1 download staged-4#59; I2 crashed complete-candidate#59; lock I1
-  s118: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 download staged-3#59; lock I2
-  s119: release 1 live#59; I1 done complete-candidate#59; I2 download staged-3#59; lock I2
-  s120: legacy files live, link 2#59; I1 download staged-3#59; I2 crashed complete-candidate#59; lock I1
-  s121: release 2 live#59; I1 download staged-3#59; I2 done complete-candidate#59; lock I1
-  s122: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 publish complete-candidate#59; lock I2
-  s123: legacy files live, link 0#59; I1 publish complete-candidate#59; I2 crashed complete-candidate#59; lock I1
-  s124: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 download staged-4#59; lock I2
-  s125: release 1 live#59; I1 done complete-candidate#59; I2 download staged-4#59; lock I2
-  s126: legacy files live, link 2#59; I1 download staged-4#59; I2 crashed complete-candidate#59; lock I1
-  s127: release 2 live#59; I1 download staged-4#59; I2 done complete-candidate#59; lock I1
-  s128: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 crashed complete-candidate#59; lock free
-  s129: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 publish complete-candidate#59; lock I2
-  s130: release 1 live#59; I1 done complete-candidate#59; I2 publish complete-candidate#59; lock I2
-  s131: legacy files live, link 1#59; I1 shim complete-candidate#59; I2 crashed complete-candidate#59; lock I1
-  s132: legacy files live, link 2#59; I1 crashed complete-candidate#59; I2 shim complete-candidate#59; lock I2
-  s133: legacy files live, link 2#59; I1 publish complete-candidate#59; I2 crashed complete-candidate#59; lock I1
-  s134: release 2 live#59; I1 publish complete-candidate#59; I2 done complete-candidate#59; lock I1
-  s135: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 crashed complete-candidate#59; lock free
-  s136: release 1 live#59; I1 done complete-candidate#59; I2 crashed complete-candidate#59; lock free
-  s137: release 1 live#59; I1 shim complete-candidate#59; I2 done complete-candidate#59; lock I1
-  s138: legacy files live, link 2#59; I1 crashed complete-candidate#59; I2 crashed complete-candidate#59; lock free
-  s139: release 2 live#59; I1 crashed complete-candidate#59; I2 done complete-candidate#59; lock free
-  s140: release 2 live#59; I1 done complete-candidate#59; I2 shim complete-candidate#59; lock I2
-  s141: release 1 live#59; I1 crashed complete-candidate#59; I2 done complete-candidate#59; lock free
-  s142: release 1 live#59; I1 done complete-candidate#59; I2 done complete-candidate#59; lock free
-  s143: release 2 live#59; I1 done complete-candidate#59; I2 crashed complete-candidate#59; lock free
-  s144: release 2 live#59; I1 done complete-candidate#59; I2 done complete-candidate#59; lock free
+  s65: legacy files live, link 0#59; I1 idle#59; I2 crashed deleted-candidate#59; lock free
+  s66: legacy files live, link 0#59; I1 wait#59; I2 crashed complete-candidate#59; lock free
+  s67: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 wait#59; lock free
+  s68: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 idle#59; lock free
+  s69: release 1 live#59; I1 done complete-candidate#59; I2 idle#59; lock free
+  s70: legacy files live, link 1#59; I1 shim complete-candidate#59; I2 wait#59; lock I1
+  s71: legacy files live, link 2#59; I1 idle#59; I2 crashed complete-candidate#59; lock free
+  s72: release 2 live#59; I1 idle#59; I2 done complete-candidate#59; lock free
+  s73: legacy files live, link 2#59; I1 wait#59; I2 shim complete-candidate#59; lock I2
+  s74: legacy files live, link 0#59; I1 crashed deleted-candidate#59; I2 wait#59; lock free
+  s75: legacy files live, link 0#59; I1 wait#59; I2 crashed deleted-candidate#59; lock free
+  s76: legacy files live, link 0#59; I1 crashed#59; I2 publish complete-candidate#59; lock I2
+  s77: legacy files live, link 0#59; I1 download staged-0#59; I2 crashed complete-candidate#59; lock I1
+  s78: legacy files live, link 0#59; I1 failed#59; I2 publish complete-candidate#59; lock I2
+  s79: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 download staged-0#59; lock I2
+  s80: legacy files live, link 0#59; I1 publish complete-candidate#59; I2 crashed#59; lock I1
+  s81: legacy files live, link 0#59; I1 publish complete-candidate#59; I2 failed#59; lock I1
+  s82: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 wait#59; lock free
+  s83: release 1 live#59; I1 done complete-candidate#59; I2 wait#59; lock free
+  s84: legacy files live, link 2#59; I1 wait#59; I2 crashed complete-candidate#59; lock free
+  s85: release 2 live#59; I1 wait#59; I2 done complete-candidate#59; lock free
+  s86: legacy files live, link 0#59; I1 crashed deleted-candidate#59; I2 download staged-0#59; lock I2
+  s87: legacy files live, link 0#59; I1 download staged-0#59; I2 crashed deleted-candidate#59; lock I1
+  s88: legacy files live, link 0#59; I1 crashed#59; I2 crashed complete-candidate#59; lock free
+  s89: legacy files live, link 0#59; I1 download staged-1#59; I2 crashed complete-candidate#59; lock I1
+  s90: legacy files live, link 0#59; I1 failed#59; I2 crashed complete-candidate#59; lock free
+  s91: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 crashed#59; lock free
+  s92: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 download staged-1#59; lock I2
+  s93: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 failed#59; lock free
+  s94: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 download staged-0#59; lock I2
+  s95: release 1 live#59; I1 done complete-candidate#59; I2 download staged-0#59; lock I2
+  s96: legacy files live, link 1#59; I1 shim complete-candidate#59; I2 crashed#59; lock I1
+  s97: legacy files live, link 1#59; I1 shim complete-candidate#59; I2 failed#59; lock I1
+  s98: legacy files live, link 2#59; I1 crashed#59; I2 shim complete-candidate#59; lock I2
+  s99: legacy files live, link 2#59; I1 download staged-0#59; I2 crashed complete-candidate#59; lock I1
+  s100: release 2 live#59; I1 download staged-0#59; I2 done complete-candidate#59; lock I1
+  s101: legacy files live, link 2#59; I1 failed#59; I2 shim complete-candidate#59; lock I2
+  s102: legacy files live, link 0#59; I1 crashed#59; I2 crashed deleted-candidate#59; lock free
+  s103: legacy files live, link 0#59; I1 crashed deleted-candidate#59; I2 crashed#59; lock free
+  s104: legacy files live, link 0#59; I1 crashed deleted-candidate#59; I2 download staged-1#59; lock I2
+  s105: legacy files live, link 0#59; I1 crashed deleted-candidate#59; I2 failed#59; lock free
+  s106: legacy files live, link 0#59; I1 download staged-1#59; I2 crashed deleted-candidate#59; lock I1
+  s107: legacy files live, link 0#59; I1 failed#59; I2 crashed deleted-candidate#59; lock free
+  s108: legacy files live, link 0#59; I1 download staged-2#59; I2 crashed complete-candidate#59; lock I1
+  s109: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 download staged-2#59; lock I2
+  s110: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 crashed#59; lock free
+  s111: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 download staged-1#59; lock I2
+  s112: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 failed#59; lock free
+  s113: release 1 live#59; I1 done complete-candidate#59; I2 crashed#59; lock free
+  s114: release 1 live#59; I1 done complete-candidate#59; I2 download staged-1#59; lock I2
+  s115: release 1 live#59; I1 done complete-candidate#59; I2 failed#59; lock free
+  s116: legacy files live, link 2#59; I1 crashed#59; I2 crashed complete-candidate#59; lock free
+  s117: release 2 live#59; I1 crashed#59; I2 done complete-candidate#59; lock free
+  s118: legacy files live, link 2#59; I1 download staged-1#59; I2 crashed complete-candidate#59; lock I1
+  s119: release 2 live#59; I1 download staged-1#59; I2 done complete-candidate#59; lock I1
+  s120: legacy files live, link 2#59; I1 failed#59; I2 crashed complete-candidate#59; lock free
+  s121: release 2 live#59; I1 failed#59; I2 done complete-candidate#59; lock free
+  s122: legacy files live, link 0#59; I1 crashed deleted-candidate#59; I2 download staged-2#59; lock I2
+  s123: legacy files live, link 0#59; I1 download staged-2#59; I2 crashed deleted-candidate#59; lock I1
+  s124: legacy files live, link 0#59; I1 download staged-3#59; I2 crashed complete-candidate#59; lock I1
+  s125: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 download staged-3#59; lock I2
+  s126: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 download staged-2#59; lock I2
+  s127: release 1 live#59; I1 done complete-candidate#59; I2 download staged-2#59; lock I2
+  s128: legacy files live, link 2#59; I1 download staged-2#59; I2 crashed complete-candidate#59; lock I1
+  s129: release 2 live#59; I1 download staged-2#59; I2 done complete-candidate#59; lock I1
+  s130: legacy files live, link 0#59; I1 crashed deleted-candidate#59; I2 download staged-3#59; lock I2
+  s131: legacy files live, link 0#59; I1 download staged-3#59; I2 crashed deleted-candidate#59; lock I1
+  s132: legacy files live, link 0#59; I1 download staged-4#59; I2 crashed complete-candidate#59; lock I1
+  s133: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 download staged-4#59; lock I2
+  s134: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 download staged-3#59; lock I2
+  s135: release 1 live#59; I1 done complete-candidate#59; I2 download staged-3#59; lock I2
+  s136: legacy files live, link 2#59; I1 download staged-3#59; I2 crashed complete-candidate#59; lock I1
+  s137: release 2 live#59; I1 download staged-3#59; I2 done complete-candidate#59; lock I1
+  s138: legacy files live, link 0#59; I1 crashed deleted-candidate#59; I2 download staged-4#59; lock I2
+  s139: legacy files live, link 0#59; I1 download staged-4#59; I2 crashed deleted-candidate#59; lock I1
+  s140: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 publish complete-candidate#59; lock I2
+  s141: legacy files live, link 0#59; I1 publish complete-candidate#59; I2 crashed complete-candidate#59; lock I1
+  s142: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 download staged-4#59; lock I2
+  s143: release 1 live#59; I1 done complete-candidate#59; I2 download staged-4#59; lock I2
+  s144: legacy files live, link 2#59; I1 download staged-4#59; I2 crashed complete-candidate#59; lock I1
+  s145: release 2 live#59; I1 download staged-4#59; I2 done complete-candidate#59; lock I1
+  s146: legacy files live, link 0#59; I1 crashed deleted-candidate#59; I2 publish complete-candidate#59; lock I2
+  s147: legacy files live, link 0#59; I1 publish complete-candidate#59; I2 crashed deleted-candidate#59; lock I1
+  s148: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 crashed complete-candidate#59; lock free
+  s149: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 publish complete-candidate#59; lock I2
+  s150: release 1 live#59; I1 done complete-candidate#59; I2 publish complete-candidate#59; lock I2
+  s151: legacy files live, link 1#59; I1 shim complete-candidate#59; I2 crashed complete-candidate#59; lock I1
+  s152: legacy files live, link 2#59; I1 crashed complete-candidate#59; I2 shim complete-candidate#59; lock I2
+  s153: legacy files live, link 2#59; I1 publish complete-candidate#59; I2 crashed complete-candidate#59; lock I1
+  s154: release 2 live#59; I1 publish complete-candidate#59; I2 done complete-candidate#59; lock I1
+  s155: legacy files live, link 0#59; I1 crashed deleted-candidate#59; I2 crashed complete-candidate#59; lock free
+  s156: legacy files live, link 0#59; I1 crashed complete-candidate#59; I2 crashed deleted-candidate#59; lock free
+  s157: legacy files live, link 1#59; I1 shim complete-candidate#59; I2 crashed deleted-candidate#59; lock I1
+  s158: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 crashed complete-candidate#59; lock free
+  s159: release 1 live#59; I1 done complete-candidate#59; I2 crashed complete-candidate#59; lock free
+  s160: release 1 live#59; I1 shim complete-candidate#59; I2 done complete-candidate#59; lock I1
+  s161: legacy files live, link 2#59; I1 crashed deleted-candidate#59; I2 shim complete-candidate#59; lock I2
+  s162: legacy files live, link 2#59; I1 crashed complete-candidate#59; I2 crashed complete-candidate#59; lock free
+  s163: release 2 live#59; I1 crashed complete-candidate#59; I2 done complete-candidate#59; lock free
+  s164: release 2 live#59; I1 done complete-candidate#59; I2 shim complete-candidate#59; lock I2
+  s165: legacy files live, link 0#59; I1 crashed deleted-candidate#59; I2 crashed deleted-candidate#59; lock free
+  s166: legacy files live, link 1#59; I1 crashed complete-candidate#59; I2 crashed deleted-candidate#59; lock free
+  s167: release 1 live#59; I1 done complete-candidate#59; I2 crashed deleted-candidate#59; lock free
+  s168: release 1 live#59; I1 crashed complete-candidate#59; I2 done complete-candidate#59; lock free
+  s169: release 1 live#59; I1 done complete-candidate#59; I2 done complete-candidate#59; lock free
+  s170: legacy files live, link 2#59; I1 crashed deleted-candidate#59; I2 crashed complete-candidate#59; lock free
+  s171: release 2 live#59; I1 crashed deleted-candidate#59; I2 done complete-candidate#59; lock free
+  s172: release 2 live#59; I1 done complete-candidate#59; I2 crashed complete-candidate#59; lock free
+  s173: release 2 live#59; I1 done complete-candidate#59; I2 done complete-candidate#59; lock free
   [*] --> s0
   s0 --> s1: an installer starts
   s0 --> s2: an installer starts
@@ -243,7 +272,7 @@ stateDiagram-v2
   s34 --> s44: one backend file finishes downloading into staging
   s35 --> s6: the installer crashes
   s35 --> s45: an installer starts
-  s35 --> s48: the complete staging directory becomes a release
+  s35 --> s49: the complete staging directory becomes a release
   s36 --> s17: a download fails and staging is discarded
   s36 --> s14: the installer crashes
   s36 --> s45: one backend file finishes downloading into staging
@@ -251,199 +280,269 @@ stateDiagram-v2
   s38 --> s37: the installer crashes
   s38 --> s46: one backend file finishes downloading into staging
   s40 --> s10: the installer crashes
-  s40 --> s47: the complete staging directory becomes a release
-  s40 --> s49: an installer starts
+  s40 --> s47: an installer starts
+  s40 --> s48: the complete staging directory becomes a release
   s41 --> s21: a download fails and staging is discarded
   s41 --> s19: the installer crashes
-  s41 --> s49: one backend file finishes downloading into staging
+  s41 --> s47: one backend file finishes downloading into staging
   s42 --> s32: a download fails and staging is discarded
   s42 --> s30: the installer crashes
   s42 --> s50: one backend file finishes downloading into staging
   s43 --> s37: a download fails and staging is discarded
   s43 --> s30: the installer crashes
-  s43 --> s52: one backend file finishes downloading into staging
+  s43 --> s51: one backend file finishes downloading into staging
   s44 --> s39: a download fails and staging is discarded
   s44 --> s32: the installer crashes
-  s44 --> s53: one backend file finishes downloading into staging
+  s44 --> s52: one backend file finishes downloading into staging
   s45 --> s14: the installer crashes
-  s45 --> s56: the complete staging directory becomes a release
+  s45 --> s57: the complete staging directory becomes a release
   s46 --> s39: a download fails and staging is discarded
   s46 --> s37: the installer crashes
-  s46 --> s54: one backend file finishes downloading into staging
-  s47 --> s55: the installer crashes
-  s47 --> s57: an installer starts
-  s47 --> s59: the current-release link moves before the shim exists
-  s48 --> s51: the installer crashes
-  s48 --> s56: an installer starts
-  s48 --> s58: the current-release link moves before the shim exists
-  s49 --> s19: the installer crashes
-  s49 --> s57: the complete staging directory becomes a release
+  s46 --> s53: one backend file finishes downloading into staging
+  s47 --> s19: the installer crashes
+  s47 --> s55: the complete staging directory becomes a release
+  s48 --> s54: the installer crashes
+  s48 --> s55: an installer starts
+  s48 --> s59: the current-release link moves before the shim exists
+  s49 --> s56: the installer crashes
+  s49 --> s57: an installer starts
+  s49 --> s58: the current-release link moves before the shim exists
   s50 --> s32: a download fails and staging is discarded
   s50 --> s30: the installer crashes
   s50 --> s60: one backend file finishes downloading into staging
-  s51 --> s61: an installer starts
-  s52 --> s37: a download fails and staging is discarded
-  s52 --> s30: the installer crashes
-  s52 --> s62: one backend file finishes downloading into staging
+  s51 --> s37: a download fails and staging is discarded
+  s51 --> s30: the installer crashes
+  s51 --> s62: one backend file finishes downloading into staging
+  s52 --> s39: a download fails and staging is discarded
+  s52 --> s32: the installer crashes
+  s52 --> s63: one backend file finishes downloading into staging
   s53 --> s39: a download fails and staging is discarded
-  s53 --> s32: the installer crashes
-  s53 --> s63: one backend file finishes downloading into staging
-  s54 --> s39: a download fails and staging is discarded
-  s54 --> s37: the installer crashes
-  s54 --> s64: one backend file finishes downloading into staging
-  s55 --> s65: an installer starts
-  s56 --> s61: the installer crashes
-  s56 --> s68: the current-release link moves before the shim exists
-  s57 --> s65: the installer crashes
-  s57 --> s71: the current-release link moves before the shim exists
-  s58 --> s66: the installer crashes
-  s58 --> s67: the import shim atomically starts using releases
-  s58 --> s68: an installer starts
-  s59 --> s69: the installer crashes
-  s59 --> s70: the import shim atomically starts using releases
-  s59 --> s71: an installer starts
+  s53 --> s37: the installer crashes
+  s53 --> s64: one backend file finishes downloading into staging
+  s54 --> s65: cleanup removes only an inactive release candidate
+  s54 --> s66: an installer starts
+  s55 --> s66: the installer crashes
+  s55 --> s73: the current-release link moves before the shim exists
+  s56 --> s61: cleanup removes only an inactive release candidate
+  s56 --> s67: an installer starts
+  s57 --> s67: the installer crashes
+  s57 --> s70: the current-release link moves before the shim exists
+  s58 --> s68: the installer crashes
+  s58 --> s69: the import shim atomically starts using releases
+  s58 --> s70: an installer starts
+  s59 --> s71: the installer crashes
+  s59 --> s72: the import shim atomically starts using releases
+  s59 --> s73: an installer starts
   s60 --> s30: the installer crashes
-  s60 --> s73: the complete staging directory becomes a release
-  s61 --> s72: the installer takes the deployment lock
+  s60 --> s76: the complete staging directory becomes a release
+  s61 --> s74: an installer starts
   s62 --> s30: the installer crashes
-  s62 --> s76: the complete staging directory becomes a release
+  s62 --> s80: the complete staging directory becomes a release
   s63 --> s32: the installer crashes
-  s63 --> s77: the complete staging directory becomes a release
+  s63 --> s81: the complete staging directory becomes a release
   s64 --> s37: the installer crashes
-  s64 --> s75: the complete staging directory becomes a release
-  s65 --> s74: the installer takes the deployment lock
-  s66 --> s78: an installer starts
-  s67 --> s79: an installer starts
-  s68 --> s78: the installer crashes
-  s68 --> s79: the import shim atomically starts using releases
-  s69 --> s80: an installer starts
-  s70 --> s81: an installer starts
-  s71 --> s80: the installer crashes
-  s71 --> s81: the import shim atomically starts using releases
-  s72 --> s83: the installer crashes
-  s72 --> s84: one backend file finishes downloading into staging
-  s72 --> s85: a download fails and staging is discarded
-  s73 --> s82: the installer crashes
-  s73 --> s92: the current-release link moves before the shim exists
-  s74 --> s82: the installer crashes
-  s74 --> s86: one backend file finishes downloading into staging
-  s74 --> s87: a download fails and staging is discarded
-  s75 --> s87: the installer crashes
-  s75 --> s95: the current-release link moves before the shim exists
-  s76 --> s83: the installer crashes
-  s76 --> s90: the current-release link moves before the shim exists
-  s77 --> s85: the installer crashes
-  s77 --> s91: the current-release link moves before the shim exists
-  s78 --> s88: the installer takes the deployment lock
-  s79 --> s89: the installer takes the deployment lock
-  s80 --> s93: the installer takes the deployment lock
-  s81 --> s94: the installer takes the deployment lock
-  s84 --> s85: a download fails and staging is discarded
-  s84 --> s83: the installer crashes
-  s84 --> s96: one backend file finishes downloading into staging
-  s86 --> s87: a download fails and staging is discarded
-  s86 --> s82: the installer crashes
-  s86 --> s97: one backend file finishes downloading into staging
-  s88 --> s98: the installer crashes
-  s88 --> s99: one backend file finishes downloading into staging
-  s88 --> s100: a download fails and staging is discarded
-  s89 --> s101: the installer crashes
-  s89 --> s102: one backend file finishes downloading into staging
-  s89 --> s103: a download fails and staging is discarded
-  s90 --> s98: the installer crashes
-  s90 --> s101: the import shim atomically starts using releases
-  s91 --> s100: the installer crashes
-  s91 --> s103: the import shim atomically starts using releases
-  s92 --> s104: the installer crashes
-  s92 --> s105: the import shim atomically starts using releases
-  s93 --> s104: the installer crashes
-  s93 --> s106: one backend file finishes downloading into staging
-  s93 --> s108: a download fails and staging is discarded
-  s94 --> s105: the installer crashes
-  s94 --> s107: one backend file finishes downloading into staging
-  s94 --> s109: a download fails and staging is discarded
-  s95 --> s108: the installer crashes
-  s95 --> s109: the import shim atomically starts using releases
-  s96 --> s85: a download fails and staging is discarded
-  s96 --> s83: the installer crashes
-  s96 --> s110: one backend file finishes downloading into staging
-  s97 --> s87: a download fails and staging is discarded
-  s97 --> s82: the installer crashes
-  s97 --> s111: one backend file finishes downloading into staging
-  s99 --> s100: a download fails and staging is discarded
-  s99 --> s98: the installer crashes
-  s99 --> s112: one backend file finishes downloading into staging
-  s102 --> s103: a download fails and staging is discarded
-  s102 --> s101: the installer crashes
-  s102 --> s113: one backend file finishes downloading into staging
-  s106 --> s108: a download fails and staging is discarded
-  s106 --> s104: the installer crashes
-  s106 --> s114: one backend file finishes downloading into staging
-  s107 --> s109: a download fails and staging is discarded
-  s107 --> s105: the installer crashes
-  s107 --> s115: one backend file finishes downloading into staging
-  s110 --> s85: a download fails and staging is discarded
-  s110 --> s83: the installer crashes
-  s110 --> s116: one backend file finishes downloading into staging
-  s111 --> s87: a download fails and staging is discarded
-  s111 --> s82: the installer crashes
-  s111 --> s117: one backend file finishes downloading into staging
-  s112 --> s100: a download fails and staging is discarded
-  s112 --> s98: the installer crashes
-  s112 --> s118: one backend file finishes downloading into staging
-  s113 --> s103: a download fails and staging is discarded
-  s113 --> s101: the installer crashes
-  s113 --> s119: one backend file finishes downloading into staging
-  s114 --> s108: a download fails and staging is discarded
-  s114 --> s104: the installer crashes
-  s114 --> s120: one backend file finishes downloading into staging
-  s115 --> s109: a download fails and staging is discarded
-  s115 --> s105: the installer crashes
-  s115 --> s121: one backend file finishes downloading into staging
-  s116 --> s83: the installer crashes
-  s116 --> s122: the complete staging directory becomes a release
-  s117 --> s82: the installer crashes
-  s117 --> s123: the complete staging directory becomes a release
-  s118 --> s100: a download fails and staging is discarded
-  s118 --> s98: the installer crashes
-  s118 --> s124: one backend file finishes downloading into staging
-  s119 --> s103: a download fails and staging is discarded
-  s119 --> s101: the installer crashes
-  s119 --> s125: one backend file finishes downloading into staging
-  s120 --> s108: a download fails and staging is discarded
-  s120 --> s104: the installer crashes
-  s120 --> s126: one backend file finishes downloading into staging
-  s121 --> s109: a download fails and staging is discarded
-  s121 --> s105: the installer crashes
-  s121 --> s127: one backend file finishes downloading into staging
-  s122 --> s128: the installer crashes
-  s122 --> s132: the current-release link moves before the shim exists
-  s123 --> s128: the installer crashes
-  s123 --> s131: the current-release link moves before the shim exists
-  s124 --> s98: the installer crashes
-  s124 --> s129: the complete staging directory becomes a release
-  s125 --> s101: the installer crashes
-  s125 --> s130: the complete staging directory becomes a release
-  s126 --> s104: the installer crashes
-  s126 --> s133: the complete staging directory becomes a release
-  s127 --> s105: the installer crashes
-  s127 --> s134: the complete staging directory becomes a release
-  s129 --> s132: the current-release link moves before the shim exists
-  s129 --> s135: the installer crashes
-  s130 --> s136: the installer crashes
-  s130 --> s140: the current-release link atomically switches the live set
-  s131 --> s135: the installer crashes
-  s131 --> s136: the import shim atomically starts using releases
-  s132 --> s138: the installer crashes
-  s132 --> s139: the import shim atomically starts using releases
-  s133 --> s131: the current-release link moves before the shim exists
-  s133 --> s138: the installer crashes
-  s134 --> s137: the current-release link atomically switches the live set
-  s134 --> s139: the installer crashes
-  s137 --> s141: the installer crashes
-  s137 --> s142: the import shim atomically starts using releases
-  s140 --> s143: the installer crashes
-  s140 --> s144: the import shim atomically starts using releases
+  s64 --> s78: the complete staging directory becomes a release
+  s65 --> s75: an installer starts
+  s66 --> s75: cleanup removes only an inactive release candidate
+  s66 --> s77: the installer takes the deployment lock
+  s67 --> s74: cleanup removes only an inactive release candidate
+  s67 --> s79: the installer takes the deployment lock
+  s68 --> s82: an installer starts
+  s69 --> s83: an installer starts
+  s70 --> s82: the installer crashes
+  s70 --> s83: the import shim atomically starts using releases
+  s71 --> s84: an installer starts
+  s72 --> s85: an installer starts
+  s73 --> s84: the installer crashes
+  s73 --> s85: the import shim atomically starts using releases
+  s74 --> s86: the installer takes the deployment lock
+  s75 --> s87: the installer takes the deployment lock
+  s76 --> s88: the installer crashes
+  s76 --> s98: the current-release link moves before the shim exists
+  s77 --> s87: cleanup removes only an inactive release candidate
+  s77 --> s88: the installer crashes
+  s77 --> s89: one backend file finishes downloading into staging
+  s77 --> s90: a download fails and staging is discarded
+  s78 --> s90: the installer crashes
+  s78 --> s101: the current-release link moves before the shim exists
+  s79 --> s86: cleanup removes only an inactive release candidate
+  s79 --> s91: the installer crashes
+  s79 --> s92: one backend file finishes downloading into staging
+  s79 --> s93: a download fails and staging is discarded
+  s80 --> s91: the installer crashes
+  s80 --> s96: the current-release link moves before the shim exists
+  s81 --> s93: the installer crashes
+  s81 --> s97: the current-release link moves before the shim exists
+  s82 --> s94: the installer takes the deployment lock
+  s83 --> s95: the installer takes the deployment lock
+  s84 --> s99: the installer takes the deployment lock
+  s85 --> s100: the installer takes the deployment lock
+  s86 --> s103: the installer crashes
+  s86 --> s104: one backend file finishes downloading into staging
+  s86 --> s105: a download fails and staging is discarded
+  s87 --> s102: the installer crashes
+  s87 --> s106: one backend file finishes downloading into staging
+  s87 --> s107: a download fails and staging is discarded
+  s88 --> s102: cleanup removes only an inactive release candidate
+  s89 --> s90: a download fails and staging is discarded
+  s89 --> s106: cleanup removes only an inactive release candidate
+  s89 --> s88: the installer crashes
+  s89 --> s108: one backend file finishes downloading into staging
+  s90 --> s107: cleanup removes only an inactive release candidate
+  s91 --> s103: cleanup removes only an inactive release candidate
+  s92 --> s93: a download fails and staging is discarded
+  s92 --> s104: cleanup removes only an inactive release candidate
+  s92 --> s91: the installer crashes
+  s92 --> s109: one backend file finishes downloading into staging
+  s93 --> s105: cleanup removes only an inactive release candidate
+  s94 --> s110: the installer crashes
+  s94 --> s111: one backend file finishes downloading into staging
+  s94 --> s112: a download fails and staging is discarded
+  s95 --> s113: the installer crashes
+  s95 --> s114: one backend file finishes downloading into staging
+  s95 --> s115: a download fails and staging is discarded
+  s96 --> s110: the installer crashes
+  s96 --> s113: the import shim atomically starts using releases
+  s97 --> s112: the installer crashes
+  s97 --> s115: the import shim atomically starts using releases
+  s98 --> s116: the installer crashes
+  s98 --> s117: the import shim atomically starts using releases
+  s99 --> s116: the installer crashes
+  s99 --> s118: one backend file finishes downloading into staging
+  s99 --> s120: a download fails and staging is discarded
+  s100 --> s117: the installer crashes
+  s100 --> s119: one backend file finishes downloading into staging
+  s100 --> s121: a download fails and staging is discarded
+  s101 --> s120: the installer crashes
+  s101 --> s121: the import shim atomically starts using releases
+  s104 --> s105: a download fails and staging is discarded
+  s104 --> s103: the installer crashes
+  s104 --> s122: one backend file finishes downloading into staging
+  s106 --> s107: a download fails and staging is discarded
+  s106 --> s102: the installer crashes
+  s106 --> s123: one backend file finishes downloading into staging
+  s108 --> s90: a download fails and staging is discarded
+  s108 --> s123: cleanup removes only an inactive release candidate
+  s108 --> s88: the installer crashes
+  s108 --> s124: one backend file finishes downloading into staging
+  s109 --> s93: a download fails and staging is discarded
+  s109 --> s122: cleanup removes only an inactive release candidate
+  s109 --> s91: the installer crashes
+  s109 --> s125: one backend file finishes downloading into staging
+  s111 --> s112: a download fails and staging is discarded
+  s111 --> s110: the installer crashes
+  s111 --> s126: one backend file finishes downloading into staging
+  s114 --> s115: a download fails and staging is discarded
+  s114 --> s113: the installer crashes
+  s114 --> s127: one backend file finishes downloading into staging
+  s118 --> s120: a download fails and staging is discarded
+  s118 --> s116: the installer crashes
+  s118 --> s128: one backend file finishes downloading into staging
+  s119 --> s121: a download fails and staging is discarded
+  s119 --> s117: the installer crashes
+  s119 --> s129: one backend file finishes downloading into staging
+  s122 --> s105: a download fails and staging is discarded
+  s122 --> s103: the installer crashes
+  s122 --> s130: one backend file finishes downloading into staging
+  s123 --> s107: a download fails and staging is discarded
+  s123 --> s102: the installer crashes
+  s123 --> s131: one backend file finishes downloading into staging
+  s124 --> s90: a download fails and staging is discarded
+  s124 --> s131: cleanup removes only an inactive release candidate
+  s124 --> s88: the installer crashes
+  s124 --> s132: one backend file finishes downloading into staging
+  s125 --> s93: a download fails and staging is discarded
+  s125 --> s130: cleanup removes only an inactive release candidate
+  s125 --> s91: the installer crashes
+  s125 --> s133: one backend file finishes downloading into staging
+  s126 --> s112: a download fails and staging is discarded
+  s126 --> s110: the installer crashes
+  s126 --> s134: one backend file finishes downloading into staging
+  s127 --> s115: a download fails and staging is discarded
+  s127 --> s113: the installer crashes
+  s127 --> s135: one backend file finishes downloading into staging
+  s128 --> s120: a download fails and staging is discarded
+  s128 --> s116: the installer crashes
+  s128 --> s136: one backend file finishes downloading into staging
+  s129 --> s121: a download fails and staging is discarded
+  s129 --> s117: the installer crashes
+  s129 --> s137: one backend file finishes downloading into staging
+  s130 --> s105: a download fails and staging is discarded
+  s130 --> s103: the installer crashes
+  s130 --> s138: one backend file finishes downloading into staging
+  s131 --> s107: a download fails and staging is discarded
+  s131 --> s102: the installer crashes
+  s131 --> s139: one backend file finishes downloading into staging
+  s132 --> s139: cleanup removes only an inactive release candidate
+  s132 --> s88: the installer crashes
+  s132 --> s141: the complete staging directory becomes a release
+  s133 --> s138: cleanup removes only an inactive release candidate
+  s133 --> s91: the installer crashes
+  s133 --> s140: the complete staging directory becomes a release
+  s134 --> s112: a download fails and staging is discarded
+  s134 --> s110: the installer crashes
+  s134 --> s142: one backend file finishes downloading into staging
+  s135 --> s115: a download fails and staging is discarded
+  s135 --> s113: the installer crashes
+  s135 --> s143: one backend file finishes downloading into staging
+  s136 --> s120: a download fails and staging is discarded
+  s136 --> s116: the installer crashes
+  s136 --> s144: one backend file finishes downloading into staging
+  s137 --> s121: a download fails and staging is discarded
+  s137 --> s117: the installer crashes
+  s137 --> s145: one backend file finishes downloading into staging
+  s138 --> s103: the installer crashes
+  s138 --> s146: the complete staging directory becomes a release
+  s139 --> s102: the installer crashes
+  s139 --> s147: the complete staging directory becomes a release
+  s140 --> s146: cleanup removes only an inactive release candidate
+  s140 --> s148: the installer crashes
+  s140 --> s152: the current-release link moves before the shim exists
+  s141 --> s147: cleanup removes only an inactive release candidate
+  s141 --> s148: the installer crashes
+  s141 --> s151: the current-release link moves before the shim exists
+  s142 --> s110: the installer crashes
+  s142 --> s149: the complete staging directory becomes a release
+  s143 --> s113: the installer crashes
+  s143 --> s150: the complete staging directory becomes a release
+  s144 --> s116: the installer crashes
+  s144 --> s153: the complete staging directory becomes a release
+  s145 --> s117: the installer crashes
+  s145 --> s154: the complete staging directory becomes a release
+  s146 --> s155: the installer crashes
+  s146 --> s161: the current-release link moves before the shim exists
+  s147 --> s156: the installer crashes
+  s147 --> s157: the current-release link moves before the shim exists
+  s148 --> s155: cleanup removes only an inactive release candidate
+  s148 --> s156: cleanup removes only an inactive release candidate
+  s149 --> s152: the current-release link moves before the shim exists
+  s149 --> s158: the installer crashes
+  s150 --> s159: the installer crashes
+  s150 --> s164: the current-release link atomically switches the live set
+  s151 --> s157: cleanup removes only an inactive release candidate
+  s151 --> s158: the installer crashes
+  s151 --> s159: the import shim atomically starts using releases
+  s152 --> s161: cleanup removes only an inactive release candidate
+  s152 --> s162: the installer crashes
+  s152 --> s163: the import shim atomically starts using releases
+  s153 --> s151: the current-release link moves before the shim exists
+  s153 --> s162: the installer crashes
+  s154 --> s160: the current-release link atomically switches the live set
+  s154 --> s163: the installer crashes
+  s155 --> s165: cleanup removes only an inactive release candidate
+  s156 --> s165: cleanup removes only an inactive release candidate
+  s157 --> s166: the installer crashes
+  s157 --> s167: the import shim atomically starts using releases
+  s158 --> s166: cleanup removes only an inactive release candidate
+  s159 --> s167: cleanup removes only an inactive release candidate
+  s160 --> s168: the installer crashes
+  s160 --> s169: the import shim atomically starts using releases
+  s161 --> s170: the installer crashes
+  s161 --> s171: the import shim atomically starts using releases
+  s162 --> s170: cleanup removes only an inactive release candidate
+  s163 --> s171: cleanup removes only an inactive release candidate
+  s164 --> s172: the installer crashes
+  s164 --> s173: the import shim atomically starts using releases
   class s0 tan
   class s1 tan
   class s2 tan
@@ -511,57 +610,57 @@ stateDiagram-v2
   class s64 tan
   class s65 tan
   class s66 tan
-  class s67 teal
+  class s67 tan
   class s68 tan
-  class s69 tan
-  class s70 teal
+  class s69 teal
+  class s70 tan
   class s71 tan
-  class s72 tan
+  class s72 teal
   class s73 tan
   class s74 tan
   class s75 tan
   class s76 tan
   class s77 tan
   class s78 tan
-  class s79 teal
+  class s79 tan
   class s80 tan
-  class s81 teal
+  class s81 tan
   class s82 tan
-  class s83 tan
+  class s83 teal
   class s84 tan
-  class s85 tan
+  class s85 teal
   class s86 tan
   class s87 tan
   class s88 tan
-  class s89 teal
+  class s89 tan
   class s90 tan
   class s91 tan
   class s92 tan
   class s93 tan
-  class s94 teal
-  class s95 tan
+  class s94 tan
+  class s95 teal
   class s96 tan
   class s97 tan
   class s98 tan
   class s99 tan
-  class s100 tan
-  class s101 teal
-  class s102 teal
-  class s103 teal
+  class s100 teal
+  class s101 tan
+  class s102 tan
+  class s103 tan
   class s104 tan
-  class s105 teal
+  class s105 tan
   class s106 tan
-  class s107 teal
+  class s107 tan
   class s108 tan
-  class s109 teal
+  class s109 tan
   class s110 tan
   class s111 tan
   class s112 tan
   class s113 teal
-  class s114 tan
+  class s114 teal
   class s115 teal
   class s116 tan
-  class s117 tan
+  class s117 teal
   class s118 tan
   class s119 teal
   class s120 tan
@@ -569,23 +668,52 @@ stateDiagram-v2
   class s122 tan
   class s123 tan
   class s124 tan
-  class s125 teal
+  class s125 tan
   class s126 tan
   class s127 teal
   class s128 tan
-  class s129 tan
-  class s130 teal
+  class s129 teal
+  class s130 tan
   class s131 tan
   class s132 tan
   class s133 tan
-  class s134 teal
-  class s135 tan
-  class s136 teal
+  class s134 tan
+  class s135 teal
+  class s136 tan
   class s137 teal
   class s138 tan
-  class s139 teal
-  class s140 teal
-  class s141 teal
-  class s142 teal
+  class s139 tan
+  class s140 tan
+  class s141 tan
+  class s142 tan
   class s143 teal
-  class s144 teal
+  class s144 tan
+  class s145 teal
+  class s146 tan
+  class s147 tan
+  class s148 tan
+  class s149 tan
+  class s150 teal
+  class s151 tan
+  class s152 tan
+  class s153 tan
+  class s154 teal
+  class s155 tan
+  class s156 tan
+  class s157 tan
+  class s158 tan
+  class s159 teal
+  class s160 teal
+  class s161 tan
+  class s162 tan
+  class s163 teal
+  class s164 teal
+  class s165 tan
+  class s166 tan
+  class s167 teal
+  class s168 teal
+  class s169 teal
+  class s170 tan
+  class s171 teal
+  class s172 teal
+  class s173 teal
