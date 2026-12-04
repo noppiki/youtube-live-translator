@@ -18,8 +18,6 @@ RAW_BASE="https://raw.githubusercontent.com/noppiki/youtube-live-translator/main
 BACKENDS_DIR="$APP_DIR/backends"
 BACKEND_RELEASES="$APP_DIR/backend-releases"
 BACKEND_LOCK="$APP_DIR/.backend-install.lock"
-backend_lock_tmp=""
-backend_lock_acquired=0
 backend_staging=""
 backend_release=""
 backend_release_committed=0
@@ -39,49 +37,22 @@ cleanup_backend_installer() {
   if [[ "$backend_release_committed" != 1 && -n "$backend_release" && "$backend_release" == "$BACKEND_RELEASES"/release-* && -d "$backend_release" ]]; then
     rm -rf "$backend_release" 2>/dev/null || true
   fi
-  if [[ -n "$backend_lock_tmp" ]]; then
-    rm -f "$backend_lock_tmp" 2>/dev/null || true
-  fi
-  if [[ "$backend_lock_acquired" == 1 && -f "$BACKEND_LOCK" && "$(cat "$BACKEND_LOCK" 2>/dev/null || true)" == "$$" ]]; then
-    rm -f "$BACKEND_LOCK" 2>/dev/null || true
-  fi
   return 0
 }
 trap cleanup_backend_installer EXIT
 
 acquire_backend_lock() {
   mkdir -p "$APP_DIR"
-  backend_lock_tmp="$APP_DIR/.backend-install.lock.$$"
-  printf '%s\n' "$$" > "$backend_lock_tmp"
-
-  local waited=0
-  while (( waited < 300 )); do
-    if ln "$backend_lock_tmp" "$BACKEND_LOCK" 2>/dev/null; then
-      rm -f "$backend_lock_tmp"
-      backend_lock_tmp=""
-      backend_lock_acquired=1
-      return 0
-    fi
-
-    local existing_pid
-    existing_pid="$(cat "$BACKEND_LOCK" 2>/dev/null || true)"
-    if [[ "$existing_pid" =~ ^[0-9]+$ ]] && kill -0 "$existing_pid" 2>/dev/null; then
-      sleep 1
-      waited=$((waited + 1))
-    else
-      rm -f "$BACKEND_LOCK"
-    fi
-  done
-
-  echo "⚠ Timed out waiting for another backend installer to finish."
-  return 1
+  exec 9>"$BACKEND_LOCK"
+  if ! lockf -s -t 300 9; then
+    exec 9>&-
+    echo "⚠ Timed out waiting for another backend installer to finish."
+    return 1
+  fi
 }
 
 release_backend_lock() {
-  if [[ "$backend_lock_acquired" == 1 && -f "$BACKEND_LOCK" && "$(cat "$BACKEND_LOCK" 2>/dev/null || true)" == "$$" ]]; then
-    rm -f "$BACKEND_LOCK" 2>/dev/null || true
-  fi
-  backend_lock_acquired=0
+  exec 9>&-
 }
 
 cleanup_backend_residue() {

@@ -67,6 +67,15 @@ exit 0
     )
     write_executable(stub / "launchctl", "#!/bin/bash\nexit 0\n")
     write_executable(
+        stub / "lockf",
+        """#!/bin/bash
+if [[ -x /usr/bin/lockf ]]; then
+  exec /usr/bin/lockf "$@"
+fi
+exec python3 -c 'import fcntl, sys; fcntl.flock(int(sys.argv[1]), fcntl.LOCK_EX)' "${@: -1}"
+""",
+    )
+    write_executable(
         stub / "curl",
         f"""#!/bin/bash
 out=""
@@ -268,7 +277,6 @@ def test_interrupted_upgrade_recovers_without_losing_the_previous_release(tmp_pa
     assert recovered.returncode == 0, recovered.stderr + recovered.stdout
     assert_complete_release(home, "v3")
     assert not list((app_dir(home) / "backend-releases").glob(".staging-*"))
-    assert not (app_dir(home) / ".backend-install.lock").exists()
 
 
 def test_concurrent_installer_waits_without_touching_active_release(tmp_path):
@@ -305,7 +313,6 @@ def test_concurrent_installer_waits_without_touching_active_release(tmp_path):
     assert concurrent.returncode == 0, concurrent.stderr + concurrent.stdout
     assert running.returncode == 0, stderr + stdout
     assert_complete_release(home, "v3")
-    assert not (app_dir(home) / ".backend-install.lock").exists()
 
 
 def test_successful_upgrade_replaces_the_complete_set_atomically(tmp_path):

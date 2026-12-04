@@ -8,7 +8,7 @@ The live `backends` package must always be one complete generation of `__init__.
 
 ## Model coverage
 
-`BackendDeploy.tla` covers two bounded installer attempts, lock acquisition, per-file staging, download failure, atomic release rename, release-link publication before and after shim installation, installer crash, stale-lock recovery, and cleanup of incomplete candidates. File names are represented by positions `1..4`; installer identities are also generation identities. Lock release is modeled at the end of backend publication because no later installer step mutates backend deployment state. Process crashes inside a single operating-system atomic rename are represented as happening either before or after that rename.
+`BackendDeploy.tla` covers two bounded installer attempts, lock acquisition, per-file staging, download failure, atomic release rename, release-link publication before and after shim installation, installer crash with kernel lock release, crash residue cleanup, and cleanup of incomplete candidates. File names are represented by positions `1..4`; installer identities are also generation identities. The file lock is kernel-held on file descriptor 9 and is modeled as released on process crash or at the end of backend publication. Lock wait timeout is outside the safety model because it cannot create an inconsistent state. Process crashes inside a single operating-system atomic rename are represented as happening either before or after that rename.
 
 Invariants:
 

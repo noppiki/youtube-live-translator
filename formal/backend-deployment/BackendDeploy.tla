@@ -29,7 +29,7 @@ Acquire(i) ==
   /\ lock = 0
   /\ lock' = i
   /\ pc' = [pc EXCEPT ![i] = "download"]
-  /\ staged' = [staged EXCEPT ![i] = 0]
+  /\ staged' = [j \in Installers |-> 0]
   /\ UNCHANGED <<active, shimmed, complete, visibleFiles>>
 
 DownloadFile(i) ==
@@ -89,16 +89,8 @@ Crash(i) ==
   /\ lock = i
   /\ Critical(i)
   /\ pc' = [pc EXCEPT ![i] = "crashed"]
-  /\ UNCHANGED <<lock, active, shimmed, staged, complete, visibleFiles>>
-
-RecoverStaleLock(i) ==
-  /\ pc[i] = "wait"
-  /\ lock \in Installers
-  /\ pc[lock] = "crashed"
-  /\ staged' = [staged EXCEPT ![lock] = 0]
-  /\ complete' = [complete EXCEPT ![lock] = IF active = lock THEN complete[lock] ELSE FALSE]
   /\ lock' = 0
-  /\ UNCHANGED <<pc, active, shimmed, visibleFiles>>
+  /\ UNCHANGED <<active, shimmed, staged, complete, visibleFiles>>
 
 Terminal(i) ==
   /\ pc[i] \in {"done", "failed", "crashed"}
@@ -115,7 +107,6 @@ Next ==
     \/ PublishToLive(i)
     \/ InstallShim(i)
     \/ Crash(i)
-    \/ RecoverStaleLock(i)
     \/ Terminal(i)
 
 Spec == Init /\ [][Next]_vars
