@@ -6,10 +6,16 @@ import sys
 import time
 from pathlib import Path
 
+import pytest
+
 
 ROOT = Path(__file__).parents[1]
 INSTALLER = ROOT / "scripts" / "install-macos.sh"
 BACKEND_FILES = ("__init__.py", "asr.py", "runtime.py", "translation.py")
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "darwin", reason="macOS installer harness requires macOS shell semantics"
+)
 
 
 def write_executable(path: Path, text: str) -> None:
