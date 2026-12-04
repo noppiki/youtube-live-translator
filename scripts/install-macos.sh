@@ -15,6 +15,131 @@ NATIVE_WRAPPER="$NATIVE_DIR/host"
 NATIVE_HOST_DIR="$HOME/Library/Application Support/Google/Chrome/NativeMessagingHosts"
 NATIVE_MANIFEST="$NATIVE_HOST_DIR/com.noppiki.youtube_live_translator.json"
 RAW_BASE="https://raw.githubusercontent.com/noppiki/youtube-live-translator/main"
+BACKENDS_DIR="$APP_DIR/backends"
+BACKEND_RELEASES="$APP_DIR/backend-releases"
+BACKEND_LOCK="$APP_DIR/.backend-install.lock"
+backend_staging=""
+backend_release=""
+backend_link_tmp=""
+backend_shim_tmp=""
+
+cleanup_backend_installer() {
+  if [[ -n "$backend_link_tmp" ]]; then
+    rm -f "$backend_link_tmp" 2>/dev/null || true
+  fi
+  if [[ -n "$backend_shim_tmp" ]]; then
+    rm -f "$backend_shim_tmp" 2>/dev/null || true
+  fi
+  if [[ -n "$backend_staging" && "$backend_staging" == "$BACKEND_RELEASES"/.staging-* && -d "$backend_staging" ]]; then
+    rm -rf "$backend_staging" 2>/dev/null || true
+  fi
+  if [[ -n "$backend_release" && "$backend_release" == "$BACKEND_RELEASES"/release-* && -d "$backend_release" ]]; then
+    if [[ -L "$BACKENDS_DIR/.current" ]]; then
+      local current_target
+      current_target="$(readlink "$BACKENDS_DIR/.current" 2>/dev/null || true)"
+      if [[ -n "$current_target" && "$current_target" != "../backend-releases/${backend_release##*/}" ]]; then
+        rm -rf "$backend_release" 2>/dev/null || true
+      fi
+    fi
+  fi
+  return 0
+}
+trap cleanup_backend_installer EXIT
+
+acquire_backend_lock() {
+  mkdir -p "$APP_DIR"
+  exec 9>"$BACKEND_LOCK"
+  if ! "$VENV/bin/python" -c '
+import fcntl, sys, time
+deadline = time.monotonic() + 300
+while True:
+    try:
+        fcntl.flock(9, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        break
+    except BlockingIOError:
+        if time.monotonic() >= deadline:
+            sys.exit(1)
+        time.sleep(0.1)
+'; then
+    exec 9>&-
+    echo "⚠ Timed out waiting for another backend installer to finish."
+    return 1
+  fi
+}
+
+release_backend_lock() {
+  exec 9>&-
+}
+
+cleanup_backend_residue() {
+  local path
+  for path in "$BACKEND_RELEASES"/.staging-*; do
+    [[ -e "$path" ]] || continue
+    rm -rf "$path"
+  done
+  for path in "$BACKENDS_DIR"/.current.tmp.* "$BACKENDS_DIR"/.init.tmp.*; do
+    [[ -e "$path" ]] || continue
+    rm -f "$path"
+  done
+
+  local active_name=""
+  if [[ -L "$BACKENDS_DIR/.current" ]]; then
+    active_name="$(basename "$(readlink "$BACKENDS_DIR/.current")")"
+  fi
+  for path in "$BACKEND_RELEASES"/release-*; do
+    [[ -d "$path" ]] || continue
+    [[ "${path##*/}" == "$active_name" ]] && continue
+    if [[ -n "$(find "$path" -mtime +1 -print 2>/dev/null || true)" ]]; then
+      rm -rf "$path"
+    fi
+  done
+}
+
+write_backend_shim() {
+  backend_shim_tmp="$BACKENDS_DIR/.init.tmp.$$"
+  cat > "$backend_shim_tmp" <<'PY'
+"""Load the atomically published backend release."""
+from pathlib import Path
+
+_release = (Path(__file__).parent / ".current").resolve()
+__path__ = [str(_release)]
+exec(compile((_release / "__init__.py").read_bytes(), str(_release / "__init__.py"), "exec"), globals())
+PY
+  mv -f "$backend_shim_tmp" "$BACKENDS_DIR/__init__.py"
+  backend_shim_tmp=""
+}
+
+install_backend_release() {
+  acquire_backend_lock
+  mkdir -p "$BACKENDS_DIR" "$BACKEND_RELEASES"
+  cleanup_backend_residue
+
+  local release_id
+  release_id="$(date +%Y%m%d%H%M%S)-$$-$RANDOM"
+  backend_staging="$BACKEND_RELEASES/.staging-$release_id"
+  backend_release="$BACKEND_RELEASES/release-$release_id"
+  mkdir "$backend_staging"
+
+  local backend_file
+  for backend_file in __init__.py asr.py runtime.py translation.py; do
+    curl -fsSL "$RAW_BASE/local-server/backends/${backend_file}" -o "$backend_staging/${backend_file}"
+    [[ -s "$backend_staging/${backend_file}" ]]
+  done
+  cat > "$backend_staging/MANIFEST" <<EOF
+release=$release_id
+files=__init__.py asr.py runtime.py translation.py
+EOF
+
+  mv "$backend_staging" "$backend_release"
+  backend_staging=""
+
+  backend_link_tmp="$BACKENDS_DIR/.current.tmp.$$"
+  ln -s "../backend-releases/release-$release_id" "$backend_link_tmp"
+  "$VENV/bin/python" -c 'import os, sys; os.replace(sys.argv[1], sys.argv[2])' "$backend_link_tmp" "$BACKENDS_DIR/.current"
+  backend_link_tmp=""
+  write_backend_shim
+  release_backend_lock
+}
 
 if [[ "$(uname -s)" != "Darwin" || "$(uname -m)" != "arm64" ]]; then
   echo "This installer currently supports Apple Silicon Macs only."
@@ -41,10 +166,7 @@ uv pip install --python "$VENV/bin/python" "mlx-qwen3-asr>=0.4.3" "mlx-lm>=0.28"
 
 echo "▶ Installing local routing server..."
 curl -fsSL "$RAW_BASE/local-server/server.py" -o "$SERVER"
-mkdir -p "$APP_DIR/backends"
-for backend_file in __init__.py asr.py runtime.py translation.py; do
-  curl -fsSL "$RAW_BASE/local-server/backends/${backend_file}" -o "$APP_DIR/backends/${backend_file}"
-done
+install_backend_release
 
 echo "▶ Preparing Qwen3-ASR 0.6B..."
 "$VENV/bin/python" - <<'PY'
