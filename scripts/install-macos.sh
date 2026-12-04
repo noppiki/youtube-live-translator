@@ -34,12 +34,12 @@ cleanup_backend_installer() {
     rm -rf "$backend_staging" 2>/dev/null || true
   fi
   if [[ -n "$backend_release" && "$backend_release" == "$BACKEND_RELEASES"/release-* && -d "$backend_release" ]]; then
-    local current_target=""
     if [[ -L "$BACKENDS_DIR/.current" ]]; then
+      local current_target
       current_target="$(readlink "$BACKENDS_DIR/.current" 2>/dev/null || true)"
-    fi
-    if [[ "$current_target" != "../backend-releases/${backend_release##*/}" ]]; then
-      rm -rf "$backend_release" 2>/dev/null || true
+      if [[ -n "$current_target" && "$current_target" != "../backend-releases/${backend_release##*/}" ]]; then
+        rm -rf "$backend_release" 2>/dev/null || true
+      fi
     fi
   fi
   return 0
