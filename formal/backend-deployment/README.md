@@ -1,0 +1,23 @@
+# Backend deployment formal verification
+
+This directory models the macOS installer backend deployment protocol in `scripts/install-macos.sh`.
+
+## Property
+
+The live `backends` package must always be one complete generation of `__init__.py`, `asr.py`, `runtime.py`, and `translation.py`. A per-file `mv` can make each individual file replacement atomic, but it does not make the four-file package atomic: after the first file is replaced and before the last file is replaced, readers can see a mixed generation. The implementation therefore downloads the complete set into an invisible staging directory, renames it as a complete release, and switches visibility through a release link plus the import shim.
+
+## Model coverage
+
+`BackendDeploy.tla` covers two bounded installer attempts, lock acquisition, per-file staging, download failure, atomic release rename, release-link publication before and after shim installation, installer crash, stale-lock recovery, and cleanup of incomplete candidates. File names are represented by positions `1..4`; installer identities are also generation identities. Lock release is modeled at the end of backend publication because no later installer step mutates backend deployment state. Process crashes inside a single operating-system atomic rename are represented as happening either before or after that rename.
+
+Invariants:
+
+- `VisibleSetConsistent`: every visible backend file belongs to the same generation.
+- `VisibleComplete`: a non-legacy visible generation has completed staging and release rename.
+- `ActiveComplete`: the current-release link never names an incomplete release.
+- `ShimmedVisibleMatchesActive`: after shim migration, imports track the current release.
+- `LockMutualExclusion`: only one installer is in the backend deployment critical section.
+
+`BackendDeployBrokenDirect.tla` models direct/per-file publication. TLC must reject it with `VisibleSetConsistent`. `BackendDeployBrokenEarlyPublish.tla` models publishing the release link before a complete release exists. TLC must reject it with `ActiveComplete`. These are implementation-reachable ordering bugs, not artificial syntax failures.
+
+`statechart.mmd` is the correct model's generated statechart. Regenerate charts with the pstack `/statechart` skill; run the machine check with `./check.sh`.
